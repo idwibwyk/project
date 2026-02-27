@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% comment %}
+    Мета-теги для SEO оптимизации страницы
+{% endcomment %}
+{% block title %}Мои заявки - Корочки.есть{% endblock %}
+{% block description %}Просмотр ваших заявок на обучение и отзывов{% endblock %}
+{% block keywords %}заявки, обучение, отзывы, статусы{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h2 class="mb-1">Мои заявки</h2>
+        <p class="text-muted mb-0">Здесь отображаются все ваши заявки на обучение и их статусы.</p>
+    </div>
+    <div>
+        <a href="{% url 'create_application' %}" class="btn btn-primary">➕ Новая заявка</a>
+    </div>
+</div>
+
+{% if applications %}
+    <div class="row g-4">
+        {% for application in applications %}
+            <div class="col-md-6 col-xl-4">
+                <div class="card h-100
+                    {% if application.status == 'new' %} application-new
+                    {% elif application.status == 'in_progress' %} application-in-progress
+                    {% elif application.status == 'completed' %} application-completed
+                    {% endif %}">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0">{{ application.get_course_display }}</h5>
+                            <span class="badge
+                                {% if application.status == 'new' %}bg-success
+                                {% elif application.status == 'in_progress' %}bg-warning
+                                {% else %}bg-secondary{% endif %}">
+                                {{ application.get_status_display }}
+                            </span>
+                        </div>
+
+                        <div class="small text-muted mb-3">
+                            Подана: {{ application.created_at|date:"d.m.Y H:i" }}
+                        </div>
+
+                        <ul class="list-unstyled small mb-3 flex-grow-1">
+                            <li><strong>Дата начала:</strong> {{ application.desired_start_date|date:"d.m.Y" }}</li>
+                            <li><strong>Способ оплаты:</strong> {{ application.get_payment_method_display }}</li>
+                        </ul>
+
+                        {% if application.status == 'completed' %}
+                            <div class="mt-2">
+                                {% if application.review %}
+                                    <div class="alert alert-success small mb-0">
+                                        <strong>Ваш отзыв:</strong><br>
+                                        Оценка: {{ application.review.rating }}/5<br>
+                                        {{ application.review.text }}
+                                    </div>
+                                {% else %}
+                                    <a href="{% url 'add_review' application.id %}" class="btn btn-outline-primary btn-sm">
+                                        Оставить отзыв о курсе
+                                    </a>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <h4>У вас пока нет заявок</h4>
+        <p class="text-muted">Начните с подачи первой заявки на обучение.</p>
+        <a href="{% url 'create_application' %}" class="btn btn-primary">Подать заявку</a>
+    </div>
+{% endif %}
+{% endblock %}

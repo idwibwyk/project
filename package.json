@@ -1,0 +1,19 @@
+{
+  "name": "django-project",
+  "version": "1.0.0",
+  "description": "Django project",
+  "scripts": {
+    "postinstall": "pip install -r requirements.txt && python manage.py migrate",
+    "start": "python manage.py runserver",
+    "migrate": "python manage.py migrate",
+    "collectstatic": "python manage.py collectstatic"
+  },
+  "files": [
+    "myproject/",
+    "manage.py",
+    "requirements.txt",
+    "db.sqlite3"
+  ],
+  "author": "",
+  "license": "ISC"
+}

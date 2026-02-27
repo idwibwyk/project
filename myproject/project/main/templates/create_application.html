@@ -1,0 +1,50 @@
+{# Наследование от базового шаблона #}
+{% extends 'base.html' %}
+
+{# Мета-теги для SEO #}
+{% block title %}Подача заявки - Корочки.есть{% endblock %}
+{% block description %}Подайте заявку на онлайн курс обучения{% endblock %}
+{% block keywords %}заявка, курс, обучение, подать{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="form-container p-4 p-md-5">
+            <h2 class="mb-3">Подача заявки</h2>
+            <p class="text-muted mb-4">
+                Заполните форму ниже, чтобы подать заявку на выбранный курс.
+            </p>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <div class="row g-3">
+                    {% for field in form %}
+                        <div class="col-12">
+                            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <div class="form-text">{{ field.help_text }}</div>
+                            {% endif %}
+
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in field.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">Отправить заявку</button>
+                    <a href="{% url 'applications' %}" class="btn btn-outline-secondary">Вернуться к заявкам</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
